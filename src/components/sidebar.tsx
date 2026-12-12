@@ -1,14 +1,14 @@
-import { LayoutDashboard, Receipt } from "lucide-react"
+import { CalendarRange, Receipt } from "lucide-react"
 import {
   SidebarNavItem,
   type SidebarNavItemProps,
 } from "@/components/sidebar-nav-item"
 
-const navItems: readonly SidebarNavItemProps[] = [
+const navItems: ReadonlyArray<SidebarNavItemProps> = [
   {
     to: "/",
-    labelKey: "dashboard",
-    icon: LayoutDashboard,
+    labelKey: "monthlyOverview",
+    icon: CalendarRange,
   },
   {
     to: "/transactions",
@@ -21,7 +21,7 @@ export function Sidebar() {
   return (
     <aside className="fixed left-0 top-0 z-50 flex h-full w-72 flex-col justify-between border-r border-white/[0.08] bg-zinc-950/95 backdrop-blur-xl">
       <div className="flex min-h-0 flex-1 flex-col">
-        <div className="flex h-18 items-center border-b border-white/[0.06] px-5 py-4">
+        <div className="flex h-16 items-center border-b border-white/[0.06] px-5">
           <div className="flex items-center gap-3">
             <img
               src="/logo.svg"
