@@ -1,6 +1,7 @@
 {
   "translation": {
     "dashboard": "Dashboard",
+    "monthlyOverview": "Monthly Overview",
     "transactions": "Transactions",
     "logout": "Logout",
     "en": "English",
@@ -11,19 +12,50 @@
       "deleteConfirm": "Are you sure you want to delete this transaction?"
     },
     "dashboardPage": {
-      "title": "Financial Overview",
+      "title": "Monthly Overview",
       "subtitle": "Consolidated summary of monthly balance, income, expenses, and net savings",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "newTransaction": "New Transaction",
       "kpis": {
         "initialBalance": "INITIAL BALANCE",
-        "initialBalanceNote": "Inherited from previous cycle",
+        "initialBalanceNote": "Inherited from {{month}}",
         "monthlyIncome": "MONTHLY INCOME",
         "projectedIncome": "Expected",
+        "realized": "{{percent}}% Realized",
         "consolidatedExpenses": "CONSOLIDATED EXPENSES",
         "consumed": "consumed",
         "margin": "Margin",
-        "netSavings": "NET SAVINGS (SURPLUS)",
+        "netSavings": "NET SAVINGS",
         "savingsRate": "Savings",
         "projectedClose": "Projected Closing"
+      },
+      "macro": {
+        "title": "Monthly Allocation & Distribution",
+        "subtitle": "Consolidated flow for {{month}}",
+        "expenses": "Expenses",
+        "savings": "Savings",
+        "margin": "Margin {{percent}}%",
+        "noData": "No transactions recorded for this month"
+      },
+      "burndown": {
+        "title": "Daily Burn Rate",
+        "dailyAverage": "Daily average",
+        "dailyTarget": "Daily limit",
+        "perDay": "/ day",
+        "withinCurve": "ON TRACK",
+        "aboveCurve": "OVER CURVE",
+        "normal": "Normal",
+        "peak": "Peak",
+        "today": "Today",
+        "todayLabel": "Today"
+      },
+      "ledger": {
+        "title": "Reconciled Transactions",
+        "monthMovements": "{{count}} entries this month",
+        "viewAll": "View all ({{count}})",
+        "noTransactions": "No transactions recorded for this month",
+        "pendingCount": "0 pending"
       }
     },
     "transactionsPage": {

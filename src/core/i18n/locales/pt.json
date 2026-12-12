@@ -1,6 +1,7 @@
 {
   "translation": {
     "dashboard": "Painel",
+    "monthlyOverview": "Visão Mensal",
     "transactions": "Transações",
     "logout": "Sair",
     "en": "Inglês",
@@ -11,19 +12,50 @@
       "deleteConfirm": "Tem certeza que deseja excluir esta transação?"
     },
     "dashboardPage": {
-      "title": "Visão Geral Financeira",
+      "title": "Visão Mensal",
       "subtitle": "Resumo consolidado de saldo, receitas, despesas e economia líquida do mês",
+      "previousMonth": "Mês anterior",
+      "nextMonth": "Próximo mês",
+      "newTransaction": "Nova Transação",
       "kpis": {
         "initialBalance": "SALDO INICIAL DO MÊS",
-        "initialBalanceNote": "Herdado do ciclo anterior",
+        "initialBalanceNote": "Herdado de {{month}}",
         "monthlyIncome": "RECEITAS DO MÊS",
         "projectedIncome": "Previsto",
+        "realized": "{{percent}}% Realizado",
         "consolidatedExpenses": "DESPESAS CONSOLIDADAS",
         "consumed": "consumido",
         "margin": "Margem",
-        "netSavings": "ECONOMIA LÍQUIDA (SUPERÁVIT)",
+        "netSavings": "ECONOMIA LÍQUIDA",
         "savingsRate": "Poupança",
         "projectedClose": "Projeção Fechamento"
+      },
+      "macro": {
+        "title": "Alocação & Distribuição do Mês",
+        "subtitle": "Fluxo consolidado de {{month}}",
+        "expenses": "Despesas",
+        "savings": "Poupança",
+        "margin": "Margem {{percent}}%",
+        "noData": "Nenhuma movimentação registrada neste mês"
+      },
+      "burndown": {
+        "title": "Ritmo Diário de Queima",
+        "dailyAverage": "Gasto médio",
+        "dailyTarget": "Teto tolerado",
+        "perDay": "/ dia",
+        "withinCurve": "DENTRO DA CURVA",
+        "aboveCurve": "ACIMA DA CURVA",
+        "normal": "Normal",
+        "peak": "Pico",
+        "today": "Hoje",
+        "todayLabel": "Hoje"
+      },
+      "ledger": {
+        "title": "Transações Conciliadas",
+        "monthMovements": "{{count}} movimentações no mês",
+        "viewAll": "Ver todas ({{count}})",
+        "noTransactions": "Nenhuma transação registrada neste mês",
+        "pendingCount": "0 pendências"
       }
     },
     "transactionsPage": {
