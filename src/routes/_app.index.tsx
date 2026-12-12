@@ -1,47 +1,96 @@
-import { createFileRoute } from "@tanstack/react-router"
-import { useTranslation } from "react-i18next"
+import { useState } from "react"
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router"
 import {
-  getDashboardTotals,
-  type DashboardTotals,
+  type DashboardData,
+  getDashboardData,
+  getMonthBounds,
 } from "@/features/dashboard/functions"
+import { shiftMonth } from "@/features/dashboard/date-utils"
+import { DashboardHeader } from "@/features/dashboard/components/dashboard-header"
 import { DashboardKpiGrid } from "@/features/dashboard/components/dashboard-kpi-grid"
+import { DashboardMacroBar } from "@/features/dashboard/components/dashboard-macro-bar"
+import { DashboardRecentLedger } from "@/features/dashboard/components/dashboard-recent-ledger"
+import { TransactionModal } from "@/features/transactions/components/transaction-modal"
 
-const EMPTY_TOTALS: DashboardTotals = {
-  initialBalanceCents: 0,
-  totalIncomeCents: 0,
-  totalExpenseCents: 0,
+interface DashboardSearch {
+  month?: string
+}
+
+function createEmptyDashboardData(month?: string): DashboardData {
+  return {
+    month: getMonthBounds(month).month,
+    totals: {
+      initialBalanceCents: 0,
+      totalIncomeCents: 0,
+      totalExpenseCents: 0,
+    },
+    monthTransactions: [],
+    totalTransactionCount: 0,
+  }
 }
 
 export const Route = createFileRoute("/_app/")({
-  loader: async () => {
+  validateSearch: (search: Record<string, unknown>): DashboardSearch => ({
+    month: typeof search.month === "string" ? search.month : undefined,
+  }),
+  loaderDeps: ({ search }) => ({ month: search.month }),
+  loader: async ({ deps }) => {
     try {
-      return await getDashboardTotals()
+      return await getDashboardData({ data: { month: deps.month } })
     } catch {
-      return EMPTY_TOTALS
+      return createEmptyDashboardData(deps.month)
     }
   },
   component: DashboardPage,
 })
 
 function DashboardPage() {
-  const totals = Route.useLoaderData()
-  const { t } = useTranslation()
+  const data = Route.useLoaderData()
+  const navigate = useNavigate()
+  const router = useRouter()
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const handleMonthChange = (delta: number) => {
+    const nextMonth = shiftMonth(data.month, delta)
+    navigate({ to: "/", search: { month: nextMonth } })
+  }
+
+  const handleTransactionSuccess = () => {
+    router.invalidate()
+  }
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="border-b border-white/[0.06] pb-5">
-        <h1 className="text-xl font-bold tracking-tight text-white md:text-2xl">
-          {t("dashboardPage.title")}
-        </h1>
-        <p className="mt-1 text-xs text-zinc-400">
-          {t("dashboardPage.subtitle")}
-        </p>
-      </div>
+      <DashboardHeader
+        month={data.month}
+        onPreviousMonth={() => handleMonthChange(-1)}
+        onNextMonth={() => handleMonthChange(1)}
+        onNewTransaction={() => setIsModalOpen(true)}
+      />
 
       <DashboardKpiGrid
-        totalIncomeCents={totals.totalIncomeCents}
-        totalExpenseCents={totals.totalExpenseCents}
-        initialBalanceCents={totals.initialBalanceCents}
+        month={data.month}
+        totalIncomeCents={data.totals.totalIncomeCents}
+        totalExpenseCents={data.totals.totalExpenseCents}
+        initialBalanceCents={data.totals.initialBalanceCents}
+      />
+
+      <DashboardMacroBar
+        month={data.month}
+        transactions={data.monthTransactions}
+        totalExpenseCents={data.totals.totalExpenseCents}
+        totalIncomeCents={data.totals.totalIncomeCents}
+      />
+
+      <DashboardRecentLedger
+        transactions={data.monthTransactions}
+        totalTransactionCount={data.totalTransactionCount}
+      />
+
+      <TransactionModal
+        isOpen={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        onSuccess={handleTransactionSuccess}
       />
     </div>
   )
