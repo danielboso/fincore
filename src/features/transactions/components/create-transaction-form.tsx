@@ -3,14 +3,13 @@ import {
   FieldError,
   Input,
   Label,
-  ListBox,
-  Select,
   TextField,
 } from "@heroui/react"
 import { useForm } from "@tanstack/react-form"
 import { useNavigate } from "@tanstack/react-router"
 import { type ChangeEvent, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { TransactionTypeField } from "./transaction-type-field"
 import { insertTransactionSchema } from "@/features/transactions/schemas"
 import { createTransaction } from "@/features/transactions/functions"
 import { TransactionType } from "@/features/transactions/types"
@@ -71,74 +70,38 @@ export function CreateTransactionForm({
       }}
       className="flex flex-col gap-4"
     >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <form.Field
-          name="type"
-          children={(field) => (
-            <Select
-              isInvalid={field.state.meta.errors.length > 0}
-              placeholder={t("transactionsPage.form.typePlaceholder")}
-              value={field.state.value}
-              onChange={(val) => {
-                if (
-                  val === TransactionType.EXPENSE ||
-                  val === TransactionType.INCOME
-                ) {
-                  field.handleChange(val)
-                }
-              }}
-            >
-              <Label className="text-sm font-medium">
-                {t("transactionsPage.form.typeLabel")}
-              </Label>
-              <Select.Trigger>
-                <Select.Value />
-              </Select.Trigger>
-              <Select.Popover>
-                <ListBox>
-                  <ListBox.Item
-                    id={TransactionType.EXPENSE}
-                    textValue={t("transactionsPage.types.expense")}
-                  >
-                    {t("transactionsPage.types.expense")}
-                  </ListBox.Item>
-                  <ListBox.Item
-                    id={TransactionType.INCOME}
-                    textValue={t("transactionsPage.types.income")}
-                  >
-                    {t("transactionsPage.types.income")}
-                  </ListBox.Item>
-                </ListBox>
-              </Select.Popover>
-              <FieldError className="text-xs text-danger">
-                {field.state.meta.errors[0]?.message}
-              </FieldError>
-            </Select>
-          )}
-        />
+      <form.Field
+        name="type"
+        children={(field) => (
+          <TransactionTypeField
+            value={field.state.value}
+            onChange={field.handleChange}
+            errorMessage={field.state.meta.errors[0]?.message}
+          />
+        )}
+      />
 
-        <form.Field
-          name="valueInCents"
-          children={(field) => (
-            <TextField isInvalid={field.state.meta.errors.length > 0}>
-              <Label className="text-sm font-medium">
-                {t("transactionsPage.form.valueLabel")}
-              </Label>
-              <Input
-                placeholder={t("transactionsPage.form.valuePlaceholder")}
-                name={field.name}
-                value={displayValue}
-                onBlur={field.handleBlur}
-                onChange={(e) => handleAmountChange(e, field.handleChange)}
-                className="font-mono"
-              />
-              <FieldError className="text-xs text-danger">
-                {field.state.meta.errors[0]?.message}
-              </FieldError>
-            </TextField>
-          )}
-        />
-      </div>
+      <form.Field
+        name="valueInCents"
+        children={(field) => (
+          <TextField isInvalid={field.state.meta.errors.length > 0}>
+            <Label className="text-sm font-medium">
+              {t("transactionsPage.form.valueLabel")}
+            </Label>
+            <Input
+              placeholder={t("transactionsPage.form.valuePlaceholder")}
+              name={field.name}
+              value={displayValue}
+              onBlur={field.handleBlur}
+              onChange={(e) => handleAmountChange(e, field.handleChange)}
+              className="font-mono"
+            />
+            <FieldError className="text-xs text-danger">
+              {field.state.meta.errors[0]?.message}
+            </FieldError>
+          </TextField>
+        )}
+      />
 
       <form.Field
         name="description"

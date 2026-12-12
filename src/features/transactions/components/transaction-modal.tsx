@@ -23,7 +23,7 @@ export function TransactionModal({
   return (
     <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
       <Modal.Backdrop variant="blur">
-        <Modal.Container size="lg">
+        <Modal.Container size="lg" scroll="outside">
           <Modal.Dialog className="rounded-2xl border border-white/10 bg-zinc-950 p-6 text-zinc-100 shadow-2xl">
             <Modal.CloseTrigger />
             <Modal.Header className="mb-4">
