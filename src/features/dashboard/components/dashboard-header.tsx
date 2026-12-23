@@ -1,5 +1,5 @@
 import { Button } from "@heroui/react"
-import { Calendar, ChevronLeft, ChevronRight, PlusCircle } from "lucide-react"
+import { Calendar, ChevronLeft, ChevronRight, PlusIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useLocale } from "@/core/i18n/use-locale"
 import { formatMonthTitle } from "@/features/dashboard/date-utils"
@@ -60,12 +60,8 @@ export function DashboardHeader({
           </button>
         </div>
 
-        <Button
-          variant="primary"
-          onPress={onNewTransaction}
-          className="flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-xs font-semibold whitespace-nowrap text-white shadow-lg shadow-primary/30 transition-all hover:scale-[1.01] hover:bg-primary/90"
-        >
-          <PlusCircle className="h-4 w-4" />
+        <Button variant="primary" onPress={onNewTransaction}>
+          <PlusIcon size={18} />
           <span>{t("dashboardPage.newTransaction")}</span>
         </Button>
       </div>
