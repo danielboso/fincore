@@ -5,3 +5,5 @@
 - Do not use inline ESLint disable comments (e.g. `eslint-disable`) to bypass lint rules. Fix the underlying issue instead.
 - Avoid adding third-party libraries whenever possible. Prefer native language, platform, and existing tooling capabilities before introducing a new dependency.
 - Do not abbreviate variable, parameter, or function names (e.g. use `error` instead of `err`, `event` instead of `e`). Always use full, descriptive names.
+- Prefix functions called from events (event handlers and event callback props) with `on` (e.g. `onFormSubmit`, `onLanguageChange`, `onLogout`).
+- Prefix boolean variables, props, and state with `is` (e.g. `isAuthenticated`, `isModalOpen`, `isSubmitting`).
