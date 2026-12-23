@@ -3,16 +3,20 @@ import { getRequest, setResponseHeader } from "@tanstack/react-start/server"
 import { and, eq, gt } from "drizzle-orm"
 import { db } from "@/core/server/db"
 import { session, user } from "@/core/server/schema"
-import { generateSessionId, hashPassword, verifyPassword } from "@/core/server/auth-utils"
+import {
+  generateSessionId,
+  hashPassword,
+  verifyPassword,
+} from "@/core/server/auth-utils"
 import { loginSchema, registerSchema } from "@/features/auth/schemas"
 
 const SESSION_COOKIE_NAME = "fincore_session"
 const SESSION_DURATION = 1000 * 60 * 60 * 24 * 30 // 30 days
 
-export const getSession = createServerFn({ method: "GET" })
-  .handler(async () => {
+export const getSession = createServerFn({ method: "GET" }).handler(
+  async () => {
     const request = getRequest()
-    const cookies = request?.headers.get("cookie")
+    const cookies = request.headers.get("cookie")
     const sessionId = cookies
       ?.split("; ")
       .find((row) => row.startsWith(`${SESSION_COOKIE_NAME}=`))
@@ -34,27 +38,22 @@ export const getSession = createServerFn({ method: "GET" })
       })
       .from(session)
       .innerJoin(user, eq(session.userId, user.id))
-      .where(
-        and(
-          eq(session.id, sessionId),
-          gt(session.expiresAt, new Date())
-        )
-      )
+      .where(and(eq(session.id, sessionId), gt(session.expiresAt, new Date())))
       .limit(1)
 
-    const found = result[0]
+    const found = result.at(0)
     if (!found) return null
 
     return {
       user: found.user,
       session: found.session,
     }
-  })
+  }
+)
 
 export const registerAction = createServerFn({ method: "POST" })
   .inputValidator(registerSchema)
   .handler(async ({ data }) => {
-
     const existingUser = await db
       .select()
       .from(user)
@@ -101,7 +100,7 @@ export const loginAction = createServerFn({ method: "POST" })
       .where(eq(user.username, data.username))
       .limit(1)
 
-    const userRecord = foundUsers[0]
+    const userRecord = foundUsers.at(0)
     if (!userRecord || !verifyPassword(data.password, userRecord.password)) {
       throw new Error("Invalid username or password")
     }
@@ -123,10 +122,10 @@ export const loginAction = createServerFn({ method: "POST" })
     return { success: true }
   })
 
-export const logoutAction = createServerFn({ method: "POST" })
-  .handler(async () => {
+export const logoutAction = createServerFn({ method: "POST" }).handler(
+  async () => {
     const request = getRequest()
-    const cookies = request?.headers.get("cookie")
+    const cookies = request.headers.get("cookie")
     const sessionId = cookies
       ?.split("; ")
       .find((row) => row.startsWith(`${SESSION_COOKIE_NAME}=`))
@@ -142,4 +141,5 @@ export const logoutAction = createServerFn({ method: "POST" })
     )
 
     return { success: true }
-  })
+  }
+)

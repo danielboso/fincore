@@ -4,13 +4,7 @@ import { Sidebar } from "@/components/sidebar"
 
 export const Route = createFileRoute("/_app")({
   beforeLoad: ({ context }) => {
-    const isAuthenticated =
-      typeof context === "object" &&
-      context !== null &&
-      "isAuthenticated" in context &&
-      Boolean(context.isAuthenticated)
-
-    if (!isAuthenticated) {
+    if (!context.isAuthenticated) {
       throw redirect({ to: "/login" })
     }
   },
