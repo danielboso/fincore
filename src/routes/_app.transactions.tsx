@@ -7,7 +7,7 @@ import {
   deleteTransaction,
   getTransactions,
 } from "@/features/transactions/functions"
-import { TransactionType, type Transaction } from "@/features/transactions/types"
+import { type Transaction, TransactionType } from "@/features/transactions/types"
 import { TransactionModal } from "@/features/transactions/components/transaction-modal"
 import { formatCentsToCurrency } from "@/lib/formatters"
 
@@ -58,14 +58,18 @@ function TransactionsPage() {
     setIsModalOpen(true)
   }
 
+  const handleModalSuccess = async () => {
+    await navigate({ to: "/transactions", replace: true })
+  }
+
   return (
-    <div className="flex flex-col gap-6 p-6">
-      <div className="flex items-center justify-between">
+    <div className="flex flex-col gap-6">
+      <header className="flex flex-col items-start justify-between gap-4 border-b border-white/[0.06] pb-5 md:flex-row md:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="text-xl font-bold tracking-tight text-white md:text-2xl">
             {t("transactionsPage.title")}
           </h1>
-          <p className="text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-zinc-400">
             {t("transactionsPage.subtitle")}
           </p>
         </div>
@@ -73,7 +77,7 @@ function TransactionsPage() {
           <PlusIcon size={18} />
           <span>{t("transactionsPage.newTransaction")}</span>
         </Button>
-      </div>
+      </header>
 
       <Table
         variant="secondary"
@@ -165,9 +169,7 @@ function TransactionsPage() {
         isOpen={isModalOpen}
         onOpenChange={setIsModalOpen}
         transaction={selectedTransaction}
-        onSuccess={async () => {
-          await navigate({ to: "/transactions", replace: true })
-        }}
+        onSuccess={handleModalSuccess}
       />
     </div>
   )
