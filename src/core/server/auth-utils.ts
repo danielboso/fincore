@@ -19,10 +19,14 @@ export function hashPassword(password: string): string {
 export function verifyPassword(password: string, stored: string): boolean {
   const [salt, hash] = stored.split(":")
   if (!salt || !hash) return false
-  
+
   const hashToVerify = scryptSync(password, salt, KEY_LENGTH)
   const originalHash = Buffer.from(hash, "hex")
-  
+
+  if (hashToVerify.length !== originalHash.length) {
+    return false
+  }
+
   return timingSafeEqual(hashToVerify, originalHash)
 }
 
