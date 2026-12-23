@@ -3,11 +3,12 @@ import { Button, Table } from "@heroui/react"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import type { Transaction } from "@/features/transactions/types"
 import {
   deleteTransaction,
   getTransactions,
 } from "@/features/transactions/functions"
-import { type Transaction, TransactionType } from "@/features/transactions/types"
+import { TransactionType } from "@/features/transactions/types"
 import { TransactionModal } from "@/features/transactions/components/transaction-modal"
 import { formatCentsToCurrency } from "@/lib/formatters"
 
@@ -84,7 +85,10 @@ function TransactionsPage() {
         className="overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-950/95 shadow-2xl backdrop-blur-xl"
       >
         <Table.ScrollContainer>
-          <Table.Content aria-label="Tabela de transações" className="min-w-full">
+          <Table.Content
+            aria-label="Tabela de transações"
+            className="min-w-full"
+          >
             <Table.Header
               columns={columns}
               className="border-b border-white/[0.06] bg-zinc-900/50"
@@ -99,67 +103,77 @@ function TransactionsPage() {
               )}
             </Table.Header>
             <Table.Body items={transactions}>
-              {(item) => (
-                <Table.Row
-                  id={item.id}
-                  className="border-b border-white/[0.04] transition-colors hover:!bg-zinc-900/40"
-                >
-                  <Table.Cell className="px-4 py-3.5">
-                    <span
-                      className={
-                        item.type === TransactionType.INCOME
-                          ? "font-medium text-emerald-400"
-                          : "font-medium text-rose-400"
-                      }
-                    >
-                      {item.type === TransactionType.INCOME
-                        ? t("transactionsPage.types.income")
-                        : t("transactionsPage.types.expense")}
-                    </span>
-                  </Table.Cell>
-                  <Table.Cell className="px-4 py-3.5 font-medium text-zinc-200">
-                    {item.description}
-                  </Table.Cell>
-                  <Table.Cell className="px-4 py-3.5 font-mono font-semibold">
-                    <span
-                      className={
-                        item.type === TransactionType.INCOME
-                          ? "text-emerald-400"
-                          : "text-rose-400"
-                      }
-                    >
-                      {item.type === TransactionType.INCOME ? "+" : "-"}
-                      {formatCentsToCurrency(item.valueInCents)}
-                    </span>
-                  </Table.Cell>
-                  <Table.Cell className="px-4 py-3.5 font-mono text-zinc-400">
-                    {item.transactionDate}
-                  </Table.Cell>
-                  <Table.Cell className="px-4 py-3.5 font-mono text-zinc-400">
-                    {item.paymentDate}
-                  </Table.Cell>
-                  <Table.Cell className="px-4 py-3.5">
-                    <div className="flex gap-2">
-                      <Button
-                        isIconOnly
-                        variant="ghost"
-                        size="sm"
-                        onPress={() => handleOpenEdit(item)}
+              {(item) => {
+                const handleEditPress = () => {
+                  handleOpenEdit(item)
+                }
+
+                const handleDeletePress = () => {
+                  handleDelete(item.id)
+                }
+
+                return (
+                  <Table.Row
+                    id={item.id}
+                    className="border-b border-white/[0.04] transition-colors hover:!bg-zinc-900/40"
+                  >
+                    <Table.Cell className="px-4 py-3.5">
+                      <span
+                        className={
+                          item.type === TransactionType.INCOME
+                            ? "font-medium text-emerald-400"
+                            : "font-medium text-rose-400"
+                        }
                       >
-                        <PencilIcon size={16} />
-                      </Button>
-                      <Button
-                        isIconOnly
-                        variant="danger-soft"
-                        size="sm"
-                        onPress={() => handleDelete(item.id)}
+                        {item.type === TransactionType.INCOME
+                          ? t("transactionsPage.types.income")
+                          : t("transactionsPage.types.expense")}
+                      </span>
+                    </Table.Cell>
+                    <Table.Cell className="px-4 py-3.5 font-medium text-zinc-200">
+                      {item.description}
+                    </Table.Cell>
+                    <Table.Cell className="px-4 py-3.5 font-mono font-semibold">
+                      <span
+                        className={
+                          item.type === TransactionType.INCOME
+                            ? "text-emerald-400"
+                            : "text-rose-400"
+                        }
                       >
-                        <Trash2Icon size={16} />
-                      </Button>
-                    </div>
-                  </Table.Cell>
-                </Table.Row>
-              )}
+                        {item.type === TransactionType.INCOME ? "+" : "-"}
+                        {formatCentsToCurrency(item.valueInCents)}
+                      </span>
+                    </Table.Cell>
+                    <Table.Cell className="px-4 py-3.5 font-mono text-zinc-400">
+                      {item.transactionDate}
+                    </Table.Cell>
+                    <Table.Cell className="px-4 py-3.5 font-mono text-zinc-400">
+                      {item.paymentDate}
+                    </Table.Cell>
+                    <Table.Cell className="px-4 py-3.5">
+                      <div className="flex gap-2">
+                        <Button
+                          isIconOnly
+                          variant="ghost"
+                          size="sm"
+                          onPress={handleEditPress}
+                        >
+                          <PencilIcon size={16} />
+                        </Button>
+                        <Button
+                          isIconOnly
+                          variant="danger-soft"
+                          size="sm"
+                          onPress={handleDeletePress}
+                        >
+                          <Trash2Icon size={16} />
+                        </Button>
+                      </div>
+                    </Table.Cell>
+                  </Table.Row>
+                )
+              }}
             </Table.Body>
           </Table.Content>
         </Table.ScrollContainer>

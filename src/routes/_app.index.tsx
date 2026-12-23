@@ -1,11 +1,8 @@
 import { useState } from "react"
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router"
-import {
-  type DashboardData,
-  getDashboardData,
-  getMonthBounds,
-} from "@/features/dashboard/functions"
-import { shiftMonth } from "@/features/dashboard/date-utils"
+import type { DashboardData } from "@/features/dashboard/functions"
+import { getDashboardData } from "@/features/dashboard/functions"
+import { getMonthBounds, shiftMonth } from "@/features/dashboard/date-utils"
 import { DashboardHeader } from "@/features/dashboard/components/dashboard-header"
 import { DashboardKpiGrid } from "@/features/dashboard/components/dashboard-kpi-grid"
 import { DashboardMacroBar } from "@/features/dashboard/components/dashboard-macro-bar"
@@ -37,7 +34,8 @@ export const Route = createFileRoute("/_app/")({
   loader: async ({ deps }) => {
     try {
       return await getDashboardData({ data: { month: deps.month } })
-    } catch {
+    } catch (error) {
+      console.error("Failed to load dashboard data:", error)
       return createEmptyDashboardData(deps.month)
     }
   },
@@ -55,6 +53,18 @@ function DashboardPage() {
     navigate({ to: "/", search: { month: nextMonth } })
   }
 
+  const handlePreviousMonth = () => {
+    handleMonthChange(-1)
+  }
+
+  const handleNextMonth = () => {
+    handleMonthChange(1)
+  }
+
+  const handleOpenCreateModal = () => {
+    setIsModalOpen(true)
+  }
+
   const handleTransactionSuccess = () => {
     router.invalidate()
   }
@@ -63,9 +73,9 @@ function DashboardPage() {
     <div className="flex flex-col gap-6">
       <DashboardHeader
         month={data.month}
-        onPreviousMonth={() => handleMonthChange(-1)}
-        onNextMonth={() => handleMonthChange(1)}
-        onNewTransaction={() => setIsModalOpen(true)}
+        onPreviousMonth={handlePreviousMonth}
+        onNextMonth={handleNextMonth}
+        onNewTransaction={handleOpenCreateModal}
       />
 
       <DashboardKpiGrid

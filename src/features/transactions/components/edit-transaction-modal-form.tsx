@@ -1,15 +1,10 @@
-import {
-  Button,
-  FieldError,
-  Input,
-  Label,
-  TextField,
-} from "@heroui/react"
+import { Button, FieldError, Input, Label, TextField } from "@heroui/react"
 import { useForm } from "@tanstack/react-form"
-import { type ChangeEvent, useState } from "react"
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { TransactionTypeField } from "./transaction-type-field"
-import { type Transaction } from "@/features/transactions/types"
+import type { ChangeEvent, FormEvent } from "react"
+import type { Transaction } from "@/features/transactions/types"
 import { editTransactionSchema } from "@/features/transactions/schemas"
 import { updateTransaction } from "@/features/transactions/functions"
 import { parseToCents } from "@/lib/formatters"
@@ -46,30 +41,29 @@ export function EditTransactionModalForm({
       try {
         await updateTransaction({ data: value })
         onSuccess()
-      } catch (err) {
-        console.error("Failed to update transaction:", err)
+      } catch (error) {
+        console.error("Failed to update transaction:", error)
       }
     },
   })
 
   const handleAmountChange = (
-    e: ChangeEvent<HTMLInputElement>,
+    event: ChangeEvent<HTMLInputElement>,
     onFieldChange: (cents: number) => void
   ) => {
-    const raw = e.target.value
-    setDisplayValue(raw)
-    onFieldChange(parseToCents(raw))
+    const rawValue = event.target.value
+    setDisplayValue(rawValue)
+    onFieldChange(parseToCents(rawValue))
+  }
+
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    event.stopPropagation()
+    form.handleSubmit()
   }
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        form.handleSubmit()
-      }}
-      className="flex flex-col gap-4"
-    >
+    <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
       <form.Field
         name="type"
         children={(field) => (
@@ -83,88 +77,120 @@ export function EditTransactionModalForm({
 
       <form.Field
         name="valueInCents"
-        children={(field) => (
-          <TextField isInvalid={field.state.meta.errors.length > 0}>
-            <Label className="text-sm font-medium">
-              {t("transactionsPage.form.valueLabel")}
-            </Label>
-            <Input
-              placeholder={t("transactionsPage.form.valuePlaceholder")}
-              name={field.name}
-              value={displayValue}
-              onBlur={field.handleBlur}
-              onChange={(e) => handleAmountChange(e, field.handleChange)}
-              className="font-mono"
-            />
-            <FieldError className="text-xs text-danger">
-              {field.state.meta.errors[0]?.message}
-            </FieldError>
-          </TextField>
-        )}
+        children={(field) => {
+          const handleAmountInputChange = (
+            event: ChangeEvent<HTMLInputElement>
+          ) => {
+            handleAmountChange(event, field.handleChange)
+          }
+
+          return (
+            <TextField isInvalid={field.state.meta.errors.length > 0}>
+              <Label className="text-sm font-medium">
+                {t("transactionsPage.form.valueLabel")}
+              </Label>
+              <Input
+                placeholder={t("transactionsPage.form.valuePlaceholder")}
+                name={field.name}
+                value={displayValue}
+                onBlur={field.handleBlur}
+                onChange={handleAmountInputChange}
+                className="font-mono"
+              />
+              <FieldError className="text-xs text-danger">
+                {field.state.meta.errors[0]?.message}
+              </FieldError>
+            </TextField>
+          )
+        }}
       />
 
       <form.Field
         name="description"
-        children={(field) => (
-          <TextField isInvalid={field.state.meta.errors.length > 0}>
-            <Label className="text-sm font-medium">
-              {t("transactionsPage.form.descriptionLabel")}
-            </Label>
-            <Input
-              placeholder={t("transactionsPage.form.descriptionPlaceholder")}
-              name={field.name}
-              value={field.state.value}
-              onBlur={field.handleBlur}
-              onChange={(e) => field.handleChange(e.target.value)}
-            />
-            <FieldError className="text-xs text-danger">
-              {field.state.meta.errors[0]?.message}
-            </FieldError>
-          </TextField>
-        )}
+        children={(field) => {
+          const handleDescriptionChange = (
+            event: ChangeEvent<HTMLInputElement>
+          ) => {
+            field.handleChange(event.target.value)
+          }
+
+          return (
+            <TextField isInvalid={field.state.meta.errors.length > 0}>
+              <Label className="text-sm font-medium">
+                {t("transactionsPage.form.descriptionLabel")}
+              </Label>
+              <Input
+                placeholder={t("transactionsPage.form.descriptionPlaceholder")}
+                name={field.name}
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={handleDescriptionChange}
+              />
+              <FieldError className="text-xs text-danger">
+                {field.state.meta.errors[0]?.message}
+              </FieldError>
+            </TextField>
+          )
+        }}
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <form.Field
           name="transactionDate"
-          children={(field) => (
-            <TextField isInvalid={field.state.meta.errors.length > 0}>
-              <Label className="text-sm font-medium">
-                {t("transactionsPage.form.transactionDateLabel")}
-              </Label>
-              <Input
-                type="date"
-                name={field.name}
-                value={field.state.value}
-                onBlur={field.handleBlur}
-                onChange={(e) => field.handleChange(e.target.value)}
-              />
-              <FieldError className="text-xs text-danger">
-                {field.state.meta.errors[0]?.message}
-              </FieldError>
-            </TextField>
-          )}
+          children={(field) => {
+            const handleTransactionDateChange = (
+              event: ChangeEvent<HTMLInputElement>
+            ) => {
+              field.handleChange(event.target.value)
+            }
+
+            return (
+              <TextField isInvalid={field.state.meta.errors.length > 0}>
+                <Label className="text-sm font-medium">
+                  {t("transactionsPage.form.transactionDateLabel")}
+                </Label>
+                <Input
+                  type="date"
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={handleTransactionDateChange}
+                />
+                <FieldError className="text-xs text-danger">
+                  {field.state.meta.errors[0]?.message}
+                </FieldError>
+              </TextField>
+            )
+          }}
         />
 
         <form.Field
           name="paymentDate"
-          children={(field) => (
-            <TextField isInvalid={field.state.meta.errors.length > 0}>
-              <Label className="text-sm font-medium">
-                {t("transactionsPage.form.paymentDateLabel")}
-              </Label>
-              <Input
-                type="date"
-                name={field.name}
-                value={field.state.value}
-                onBlur={field.handleBlur}
-                onChange={(e) => field.handleChange(e.target.value)}
-              />
-              <FieldError className="text-xs text-danger">
-                {field.state.meta.errors[0]?.message}
-              </FieldError>
-            </TextField>
-          )}
+          children={(field) => {
+            const handlePaymentDateChange = (
+              event: ChangeEvent<HTMLInputElement>
+            ) => {
+              field.handleChange(event.target.value)
+            }
+
+            return (
+              <TextField isInvalid={field.state.meta.errors.length > 0}>
+                <Label className="text-sm font-medium">
+                  {t("transactionsPage.form.paymentDateLabel")}
+                </Label>
+                <Input
+                  type="date"
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={handlePaymentDateChange}
+                />
+                <FieldError className="text-xs text-danger">
+                  {field.state.meta.errors[0]?.message}
+                </FieldError>
+              </TextField>
+            )
+          }}
         />
       </div>
 

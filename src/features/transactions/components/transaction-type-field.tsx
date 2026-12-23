@@ -33,12 +33,12 @@ export function TransactionTypeField({
 }: TransactionTypeFieldProps) {
   const { t } = useTranslation()
 
-  const handleValueChange = (val: string) => {
+  const handleValueChange = (selectedValue: string) => {
     if (
-      val === TransactionType.EXPENSE ||
-      val === TransactionType.INCOME
+      selectedValue === TransactionType.EXPENSE ||
+      selectedValue === TransactionType.INCOME
     ) {
-      onChange(val)
+      onChange(selectedValue)
     }
   }
 

@@ -20,6 +20,15 @@ export function TransactionModal({
   const { t } = useTranslation()
   const isEditing = Boolean(transaction)
 
+  const handleFormSuccess = () => {
+    onSuccess()
+    onOpenChange(false)
+  }
+
+  const handleCancel = () => {
+    onOpenChange(false)
+  }
+
   return (
     <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
       <Modal.Backdrop variant="blur">
@@ -37,19 +46,13 @@ export function TransactionModal({
               {transaction ? (
                 <EditTransactionModalForm
                   transaction={transaction}
-                  onSuccess={() => {
-                    onSuccess()
-                    onOpenChange(false)
-                  }}
-                  onCancel={() => onOpenChange(false)}
+                  onSuccess={handleFormSuccess}
+                  onCancel={handleCancel}
                 />
               ) : (
                 <CreateTransactionForm
-                  onSuccess={() => {
-                    onSuccess()
-                    onOpenChange(false)
-                  }}
-                  onCancel={() => onOpenChange(false)}
+                  onSuccess={handleFormSuccess}
+                  onCancel={handleCancel}
                 />
               )}
             </Modal.Body>
