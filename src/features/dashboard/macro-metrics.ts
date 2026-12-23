@@ -1,5 +1,6 @@
+import type { Transaction } from "@/features/transactions/types"
 import { parseMonthString } from "@/features/dashboard/date-utils"
-import { type Transaction, TransactionType } from "@/features/transactions/types"
+import { TransactionType } from "@/features/transactions/types"
 
 const BURNDOWN_WINDOW_DAYS = 14
 const MAX_BAR_HEIGHT_PX = 56
@@ -50,7 +51,10 @@ export function calculateMacroRatios(
   const savingsRatio = Math.max(0, 100 - expenseRatio)
   const marginPercent =
     totalIncomeCents > 0
-      ? (((totalIncomeCents - totalExpenseCents) / totalIncomeCents) * 100).toFixed(1)
+      ? (
+          ((totalIncomeCents - totalExpenseCents) / totalIncomeCents) *
+          100
+        ).toFixed(1)
       : "0.0"
 
   return { expenseRatio, savingsRatio, marginPercent }
@@ -78,7 +82,8 @@ export function buildBurndownSummary(
 
   const now = new Date()
   const todayIso = toIsoDate(now)
-  const isCurrentMonth = now.getFullYear() === year && now.getMonth() === monthIndex
+  const isCurrentMonth =
+    now.getFullYear() === year && now.getMonth() === monthIndex
   const anchorDate = new Date(
     year,
     monthIndex,

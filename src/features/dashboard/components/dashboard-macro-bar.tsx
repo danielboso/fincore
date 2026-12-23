@@ -1,15 +1,15 @@
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { PieChart, ShieldCheck, TrendingUp } from "lucide-react"
+import type { BurndownBarStatus } from "@/features/dashboard/macro-metrics"
+import type { Transaction } from "@/features/transactions/types"
 import { useLocale } from "@/core/i18n/use-locale"
 import { formatCentsToCurrency } from "@/lib/formatters"
 import { formatMonthName } from "@/features/dashboard/date-utils"
 import {
-  type BurndownBarStatus,
   buildBurndownSummary,
   calculateMacroRatios,
 } from "@/features/dashboard/macro-metrics"
-import { type Transaction } from "@/features/transactions/types"
 
 interface DashboardMacroBarProps {
   month: string

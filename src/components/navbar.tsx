@@ -5,11 +5,12 @@ import {
   DropdownItem,
   DropdownMenu,
   DropdownTrigger,
-  ToggleButtonGroup,
   ToggleButton,
+  ToggleButtonGroup,
 } from "@heroui/react"
 import { useTranslation } from "react-i18next"
 import { User as UserIcon } from "lucide-react"
+import type { ComponentProps } from "react"
 import { logoutAction } from "@/core/auth-functions"
 import { useAuth } from "@/core/auth-context"
 
@@ -18,12 +19,23 @@ export function Navbar() {
   const { t, i18n } = useTranslation()
   const { user } = useAuth()
 
-  const handleLogout = async () => {
+  const onLogout = async () => {
     await logoutAction()
     navigate({ to: "/login" })
   }
 
-  const currentLang = (i18n.language || "en").startsWith("pt") ? "pt" : "en"
+  const onLanguageChange: NonNullable<
+    ComponentProps<typeof ToggleButtonGroup>["onSelectionChange"]
+  > = (keys) => {
+    for (const key of keys) {
+      if (typeof key === "string") {
+        i18n.changeLanguage(key)
+        break
+      }
+    }
+  }
+
+  const currentLanguage = (i18n.language || "en").startsWith("pt") ? "pt" : "en"
 
   return (
     <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-end border-b border-white/[0.06] bg-zinc-950/80 px-8 backdrop-blur-md">
@@ -31,15 +43,8 @@ export function Navbar() {
         <ToggleButtonGroup
           size="sm"
           isDetached
-          selectedKeys={new Set([currentLang])}
-          onSelectionChange={(keys) => {
-            for (const key of keys) {
-              if (typeof key === "string") {
-                i18n.changeLanguage(key)
-                break
-              }
-            }
-          }}
+          selectedKeys={new Set([currentLanguage])}
+          onSelectionChange={onLanguageChange}
         >
           <ToggleButton id="en">EN</ToggleButton>
           <ToggleButton id="pt">PT</ToggleButton>
@@ -60,7 +65,7 @@ export function Navbar() {
             <DropdownItem
               key="logout"
               className="text-danger"
-              onPress={handleLogout}
+              onPress={onLogout}
             >
               {t("logout")}
             </DropdownItem>

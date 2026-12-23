@@ -1,11 +1,9 @@
-import { type ReactNode } from 'react'
+import type { ReactNode } from "react"
 
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-svh flex-col items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-md">
-        {children}
-      </div>
+      <div className="w-full max-w-md">{children}</div>
     </div>
   )
 }

@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next"
 import { ShoppingCart, TrendingUp } from "lucide-react"
+import type { Transaction } from "@/features/transactions/types"
 import { formatCentsToCurrency } from "@/lib/formatters"
 import { formatShortDayMonth } from "@/features/dashboard/date-utils"
-import { type Transaction, TransactionType } from "@/features/transactions/types"
+import { TransactionType } from "@/features/transactions/types"
 
 interface DashboardRecentLedgerItemProps {
   transaction: Transaction

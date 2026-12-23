@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { useLocale } from "@/core/i18n/use-locale"
 import { CheckCircle2, ChevronRight, Receipt } from "lucide-react"
+import type { Transaction } from "@/features/transactions/types"
+import { useLocale } from "@/core/i18n/use-locale"
 import { DashboardRecentLedgerItem } from "@/features/dashboard/components/dashboard-recent-ledger-item"
-import { type Transaction } from "@/features/transactions/types"
 
 interface DashboardRecentLedgerProps {
   transactions: Array<Transaction>
@@ -36,7 +36,9 @@ export function DashboardRecentLedger({
           className="flex items-center gap-0.5 font-mono text-xs font-medium whitespace-nowrap text-primary transition-colors hover:text-primary/80"
         >
           <span>
-            {t("dashboardPage.ledger.viewAll", { count: totalTransactionCount })}
+            {t("dashboardPage.ledger.viewAll", {
+              count: totalTransactionCount,
+            })}
           </span>
           <ChevronRight className="h-3.5 w-3.5" />
         </Link>
