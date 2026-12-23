@@ -1,7 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { setResponseStatus } from "@tanstack/react-start/server"
-import { getDashboardData, getMonthBounds } from "../functions"
-import { formatMonthName, formatShortDayMonth, shiftMonth } from "../date-utils"
+import { getDashboardData } from "../functions"
+import {
+  formatMonthName,
+  formatShortDayMonth,
+  getMonthBounds,
+  shiftMonth,
+} from "../date-utils"
 import { getSession } from "@/core/auth-functions"
 
 const { mockOrderBy, mockWhere } = vi.hoisted(() => ({
@@ -75,9 +80,9 @@ describe("Dashboard utilities and server functions", () => {
     it("throws 401 Unauthorized when session is missing", async () => {
       vi.mocked(getSession).mockResolvedValue(null)
 
-      await expect(getDashboardData({ data: { month: "2026-10" } })).rejects.toThrow(
-        "Unauthorized"
-      )
+      await expect(
+        getDashboardData({ data: { month: "2026-10" } })
+      ).rejects.toThrow("Unauthorized")
       expect(setResponseStatus).toHaveBeenCalledWith(401)
     })
 

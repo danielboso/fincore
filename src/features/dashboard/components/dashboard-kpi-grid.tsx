@@ -1,9 +1,12 @@
 import { useTranslation } from "react-i18next"
-import { useLocale } from "@/core/i18n/use-locale"
 import { ArrowDownLeft, ArrowUpRight, Landmark } from "lucide-react"
+import { useLocale } from "@/core/i18n/use-locale"
 import { formatCentsToCurrency } from "@/lib/formatters"
-import { formatMonthName, shiftMonth } from "@/features/dashboard/date-utils"
-import { getMonthBounds } from "@/features/dashboard/functions"
+import {
+  formatMonthName,
+  getMonthBounds,
+  shiftMonth,
+} from "@/features/dashboard/date-utils"
 
 interface DashboardKpiGridProps {
   month?: string
